@@ -1,0 +1,28 @@
+# Crim+ level demo: builds examples/level.cdsl and scrolls it past
+use display
+
+display width is 800
+display height is 600
+display background is "#14101c"
+open display
+
+spike is shape, details are:
+    shape is 3 sides
+    width is 40
+    height is 40
+    color is red
+end spike details
+
+block is shape, details are:
+    shape is 4 sides
+    width is 40
+    height is 40
+    color is white
+end block details
+
+read file "level.cdsl" into mylevel
+build level mylevel, tile size is 40 pixels, ground is 550 pixels from top, start is 800 pixels from left
+
+always, do:
+    move level mylevel left 3 pixels
+end always

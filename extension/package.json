@@ -1,0 +1,685 @@
+{
+  "name": "crim-plus",
+  "displayName": "Crim+ Language Support",
+  "description": "Syntax highlighting, IntelliSense, formatting, rename, a Run button, error checking and one-click sharing for the Crim+ programming language.",
+  "version": "0.15.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "crim",
+    "crim+"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:crim",
+    "onLanguage:cdsl"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "crim",
+        "aliases": [
+          "Crim+",
+          "crim"
+        ],
+        "extensions": [
+          ".crim"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/crim-file.png",
+          "dark": "./icons/crim-file.png"
+        }
+      },
+      {
+        "id": "cdsl",
+        "aliases": [
+          "CDSL",
+          "Crimson's Data Serialization Language"
+        ],
+        "extensions": [
+          ".cdsl"
+        ],
+        "configuration": "./cdsl-language-configuration.json",
+        "icon": {
+          "light": "./icons/crim-file.png",
+          "dark": "./icons/crim-file.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "crim",
+        "scopeName": "source.crim",
+        "path": "./syntaxes/crim.tmLanguage.json"
+      },
+      {
+        "language": "cdsl",
+        "scopeName": "source.cdsl",
+        "path": "./syntaxes/cdsl.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "crim",
+        "path": "./snippets/crim.json"
+      },
+      {
+        "language": "cdsl",
+        "path": "./snippets/cdsl.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "crim.run",
+        "title": "Run Crim+ File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "crim.convertToHtml",
+        "title": "Convert Crim+ File to HTML"
+      },
+      {
+        "command": "crim.selectInterpreter",
+        "title": "Select Crim+ Interpreter"
+      },
+      {
+        "command": "crim.share",
+        "title": "Share Crim+ Program..."
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "crim.run",
+          "when": "resourceLangId == crim",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "crim.run",
+          "when": "resourceLangId == crim",
+          "group": "navigation@1"
+        },
+        {
+          "command": "crim.convertToHtml",
+          "when": "resourceLangId == crim",
+          "group": "navigation@2"
+        },
+        {
+          "command": "crim.share",
+          "when": "resourceLangId == crim",
+          "group": "navigation@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "crim.run",
+          "when": "resourceLangId == crim",
+          "group": "navigation@1"
+        },
+        {
+          "command": "crim.share",
+          "when": "resourceLangId == crim",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "crim.run",
+        "key": "f5",
+        "when": "editorLangId == crim"
+      }
+    ],
+    "configuration": {
+      "title": "Crim+",
+      "properties": {
+        "crim.interpreterPath": {
+          "type": "string",
+          "default": "",
+          "description": "Full path to crim.exe (installed by the Crim+ installer) or to CrimInterpreter.py. If empty, the extension looks next to your file for CrimInterpreter.py, then for the installed crim.exe."
+        },
+        "crim.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Python command used to run the interpreter (e.g. python, py, python3, or a full path)."
+        },
+        "crim.diagnostics.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Underline syntax errors as you type (parses only; never runs your program)."
+        },
+        "crim.diagnostics.warnUnsetVariables": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn when a name is used but never given a value anywhere in the file (usually a typo)."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "textMateRules": [
+          {
+            "scope": "keyword.control.crim",
+            "settings": {
+              "foreground": "#C586C0"
+            }
+          },
+          {
+            "scope": "keyword.other.crim",
+            "settings": {
+              "foreground": "#569CD6"
+            }
+          },
+          {
+            "scope": "keyword.other.unit.crim",
+            "settings": {
+              "foreground": "#7F8FA6"
+            }
+          },
+          {
+            "scope": "keyword.operator.word.crim",
+            "settings": {
+              "foreground": "#A8B1C2"
+            }
+          },
+          {
+            "scope": "keyword.operator.comparison.crim",
+            "settings": {
+              "foreground": "#D4D4D4"
+            }
+          },
+          {
+            "scope": "keyword.operator.arithmetic.crim",
+            "settings": {
+              "foreground": "#D4D4D4"
+            }
+          },
+          {
+            "scope": "storage.type.crim",
+            "settings": {
+              "foreground": "#4FC1FF"
+            }
+          },
+          {
+            "scope": "entity.name.type.crim",
+            "settings": {
+              "foreground": "#4EC9B0"
+            }
+          },
+          {
+            "scope": "entity.name.function.crim",
+            "settings": {
+              "foreground": "#DCDCAA"
+            }
+          },
+          {
+            "scope": "support.type.property-name.crim",
+            "settings": {
+              "foreground": "#D19A66"
+            }
+          },
+          {
+            "scope": "variable.other.property.crim",
+            "settings": {
+              "foreground": "#D19A66"
+            }
+          },
+          {
+            "scope": "variable.other.crim",
+            "settings": {
+              "foreground": "#9CDCFE"
+            }
+          },
+          {
+            "scope": "variable.language.crim",
+            "settings": {
+              "foreground": "#C586C0",
+              "fontStyle": "italic"
+            }
+          },
+          {
+            "scope": "constant.language.crim",
+            "settings": {
+              "foreground": "#E5C07B"
+            }
+          },
+          {
+            "scope": "constant.language.direction.crim",
+            "settings": {
+              "foreground": "#E5C07B"
+            }
+          },
+          {
+            "scope": "constant.language.key.crim",
+            "settings": {
+              "foreground": "#E5C07B"
+            }
+          },
+          {
+            "scope": "constant.language.timezone.crim",
+            "settings": {
+              "foreground": "#E5C07B"
+            }
+          },
+          {
+            "scope": "support.constant.time.crim",
+            "settings": {
+              "foreground": "#E5C07B"
+            }
+          },
+          {
+            "scope": "constant.numeric.crim",
+            "settings": {
+              "foreground": "#B5CEA8"
+            }
+          },
+          {
+            "scope": "string.quoted.double.crim",
+            "settings": {
+              "foreground": "#CE9178"
+            }
+          },
+          {
+            "scope": "constant.character.escape.crim",
+            "settings": {
+              "foreground": "#D7BA7D"
+            }
+          },
+          {
+            "scope": "comment.line.number-sign.crim",
+            "settings": {
+              "foreground": "#6A9955",
+              "fontStyle": "italic"
+            }
+          },
+          {
+            "scope": "support.function.crim",
+            "settings": {
+              "foreground": "#DCDCAA"
+            }
+          },
+          {
+            "scope": "support.class.module.crim",
+            "settings": {
+              "foreground": "#4EC9B0"
+            }
+          },
+          {
+            "scope": "punctuation.separator.crim",
+            "settings": {
+              "foreground": "#9A9A9A"
+            }
+          },
+          {
+            "scope": "punctuation.bracket.crim",
+            "settings": {
+              "foreground": "#9A9A9A"
+            }
+          },
+          {
+            "scope": "variable.parameter.crim",
+            "settings": {
+              "foreground": "#F78C6C"
+            }
+          }
+        ],
+        "[*Light*]": {
+          "textMateRules": [
+            {
+              "scope": "keyword.control.crim",
+              "settings": {
+                "foreground": "#AF00DB"
+              }
+            },
+            {
+              "scope": "keyword.other.crim",
+              "settings": {
+                "foreground": "#0451A5"
+              }
+            },
+            {
+              "scope": "keyword.other.unit.crim",
+              "settings": {
+                "foreground": "#6B7A90"
+              }
+            },
+            {
+              "scope": "keyword.operator.word.crim",
+              "settings": {
+                "foreground": "#5A6272"
+              }
+            },
+            {
+              "scope": "keyword.operator.comparison.crim",
+              "settings": {
+                "foreground": "#333333"
+              }
+            },
+            {
+              "scope": "keyword.operator.arithmetic.crim",
+              "settings": {
+                "foreground": "#333333"
+              }
+            },
+            {
+              "scope": "storage.type.crim",
+              "settings": {
+                "foreground": "#0070C1"
+              }
+            },
+            {
+              "scope": "entity.name.type.crim",
+              "settings": {
+                "foreground": "#267F99"
+              }
+            },
+            {
+              "scope": "entity.name.function.crim",
+              "settings": {
+                "foreground": "#795E26"
+              }
+            },
+            {
+              "scope": "support.type.property-name.crim",
+              "settings": {
+                "foreground": "#B35900"
+              }
+            },
+            {
+              "scope": "variable.other.property.crim",
+              "settings": {
+                "foreground": "#B35900"
+              }
+            },
+            {
+              "scope": "variable.other.crim",
+              "settings": {
+                "foreground": "#001080"
+              }
+            },
+            {
+              "scope": "variable.language.crim",
+              "settings": {
+                "foreground": "#AF00DB",
+                "fontStyle": "italic"
+              }
+            },
+            {
+              "scope": "constant.language.crim",
+              "settings": {
+                "foreground": "#A15C00"
+              }
+            },
+            {
+              "scope": "constant.language.direction.crim",
+              "settings": {
+                "foreground": "#A15C00"
+              }
+            },
+            {
+              "scope": "constant.language.key.crim",
+              "settings": {
+                "foreground": "#A15C00"
+              }
+            },
+            {
+              "scope": "constant.language.timezone.crim",
+              "settings": {
+                "foreground": "#A15C00"
+              }
+            },
+            {
+              "scope": "support.constant.time.crim",
+              "settings": {
+                "foreground": "#A15C00"
+              }
+            },
+            {
+              "scope": "constant.numeric.crim",
+              "settings": {
+                "foreground": "#098658"
+              }
+            },
+            {
+              "scope": "string.quoted.double.crim",
+              "settings": {
+                "foreground": "#A31515"
+              }
+            },
+            {
+              "scope": "constant.character.escape.crim",
+              "settings": {
+                "foreground": "#EE0000"
+              }
+            },
+            {
+              "scope": "comment.line.number-sign.crim",
+              "settings": {
+                "foreground": "#008000",
+                "fontStyle": "italic"
+              }
+            },
+            {
+              "scope": "support.function.crim",
+              "settings": {
+                "foreground": "#795E26"
+              }
+            },
+            {
+              "scope": "support.class.module.crim",
+              "settings": {
+                "foreground": "#267F99"
+              }
+            },
+            {
+              "scope": "punctuation.separator.crim",
+              "settings": {
+                "foreground": "#555555"
+              }
+            },
+            {
+              "scope": "punctuation.bracket.crim",
+              "settings": {
+                "foreground": "#555555"
+              }
+            },
+            {
+              "scope": "variable.parameter.crim",
+              "settings": {
+                "foreground": "#C4451C"
+              }
+            }
+          ]
+        },
+        "[*Dark*]": {
+          "textMateRules": [
+            {
+              "scope": "keyword.control.crim",
+              "settings": {
+                "foreground": "#C586C0"
+              }
+            },
+            {
+              "scope": "keyword.other.crim",
+              "settings": {
+                "foreground": "#569CD6"
+              }
+            },
+            {
+              "scope": "keyword.other.unit.crim",
+              "settings": {
+                "foreground": "#7F8FA6"
+              }
+            },
+            {
+              "scope": "keyword.operator.word.crim",
+              "settings": {
+                "foreground": "#A8B1C2"
+              }
+            },
+            {
+              "scope": "keyword.operator.comparison.crim",
+              "settings": {
+                "foreground": "#D4D4D4"
+              }
+            },
+            {
+              "scope": "keyword.operator.arithmetic.crim",
+              "settings": {
+                "foreground": "#D4D4D4"
+              }
+            },
+            {
+              "scope": "storage.type.crim",
+              "settings": {
+                "foreground": "#4FC1FF"
+              }
+            },
+            {
+              "scope": "entity.name.type.crim",
+              "settings": {
+                "foreground": "#4EC9B0"
+              }
+            },
+            {
+              "scope": "entity.name.function.crim",
+              "settings": {
+                "foreground": "#DCDCAA"
+              }
+            },
+            {
+              "scope": "support.type.property-name.crim",
+              "settings": {
+                "foreground": "#D19A66"
+              }
+            },
+            {
+              "scope": "variable.other.property.crim",
+              "settings": {
+                "foreground": "#D19A66"
+              }
+            },
+            {
+              "scope": "variable.other.crim",
+              "settings": {
+                "foreground": "#9CDCFE"
+              }
+            },
+            {
+              "scope": "variable.language.crim",
+              "settings": {
+                "foreground": "#C586C0",
+                "fontStyle": "italic"
+              }
+            },
+            {
+              "scope": "constant.language.crim",
+              "settings": {
+                "foreground": "#E5C07B"
+              }
+            },
+            {
+              "scope": "constant.language.direction.crim",
+              "settings": {
+                "foreground": "#E5C07B"
+              }
+            },
+            {
+              "scope": "constant.language.key.crim",
+              "settings": {
+                "foreground": "#E5C07B"
+              }
+            },
+            {
+              "scope": "constant.language.timezone.crim",
+              "settings": {
+                "foreground": "#E5C07B"
+              }
+            },
+            {
+              "scope": "support.constant.time.crim",
+              "settings": {
+                "foreground": "#E5C07B"
+              }
+            },
+            {
+              "scope": "constant.numeric.crim",
+              "settings": {
+                "foreground": "#B5CEA8"
+              }
+            },
+            {
+              "scope": "string.quoted.double.crim",
+              "settings": {
+                "foreground": "#CE9178"
+              }
+            },
+            {
+              "scope": "constant.character.escape.crim",
+              "settings": {
+                "foreground": "#D7BA7D"
+              }
+            },
+            {
+              "scope": "comment.line.number-sign.crim",
+              "settings": {
+                "foreground": "#6A9955",
+                "fontStyle": "italic"
+              }
+            },
+            {
+              "scope": "support.function.crim",
+              "settings": {
+                "foreground": "#DCDCAA"
+              }
+            },
+            {
+              "scope": "support.class.module.crim",
+              "settings": {
+                "foreground": "#4EC9B0"
+              }
+            },
+            {
+              "scope": "punctuation.separator.crim",
+              "settings": {
+                "foreground": "#9A9A9A"
+              }
+            },
+            {
+              "scope": "punctuation.bracket.crim",
+              "settings": {
+                "foreground": "#9A9A9A"
+              }
+            },
+            {
+              "scope": "variable.parameter.crim",
+              "settings": {
+                "foreground": "#F78C6C"
+              }
+            }
+          ]
+        }
+      },
+      "[crim]": {
+        "editor.quickSuggestions": {
+          "other": true,
+          "comments": false,
+          "strings": false
+        },
+        "editor.wordBasedSuggestions": "off",
+        "editor.suggest.snippetsPreventQuickSuggestions": false
+      }
+    }
+  },
+  "icon": "icon.png"
+}

@@ -1,0 +1,66 @@
+# Crim+ particles demo
+# Arrow keys / A D move the hero. A fire trails behind him.
+# Space = confetti burst. S = put the fire out. F = light it again.
+use display
+
+display width is 640
+display height is 360
+display background is "#14101c"
+
+hero is shape, details are:
+    shape is 4 sides
+    width is 30
+    height is 30
+    color is blue
+    position is bottom
+end hero details
+
+fire is particles, details are:
+    colors are orange, red, gold
+    size is 3 to 7 pixels
+    rate is 90 per second
+    speed is 30 to 90
+    lifetime is 0.4 to 0.9 seconds
+    direction is up
+    spread is 30 degrees
+    gravity is -60
+    shrink
+    fade out
+end fire details
+
+confetti is particles, details are:
+    colors are red, gold, cyan, lime, pink, violet
+    size is 4 to 8 pixels
+    amount is 60
+    speed is 150 to 350
+    lifetime is 0.8 to 1.6 seconds
+    direction is up
+    spread is 120 degrees
+    gravity is 400
+    shape is square
+    fade out
+end confetti details
+
+open display
+display hero
+stream fire from hero
+
+when left arrow is held or a is held, do:
+    move hero left 5 pixels
+end when
+
+when right arrow is held or d is held, do:
+    move hero right 5 pixels
+end when
+
+when space is pressed, do:
+    burst confetti at hero
+end when
+
+when s is pressed, do:
+    stop fire
+end when
+
+when f is pressed, do:
+    stream fire from hero
+end when

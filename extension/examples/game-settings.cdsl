@@ -1,0 +1,23 @@
+info of game_settings:
+  game:
+    title: "Crim Dash"
+    fullscreen: false
+    starting_lives: 3
+  player:
+    name: "Nova"
+    colors:
+      primary: "#42d9ff"
+      secondary: "#ffffff"
+  controls:
+    - jump
+    - move_left
+    - move_right
+  levels:
+    - name: "First Steps"
+      unlocked: true
+      stars: 1
+    - name: "Night Run"
+      unlocked: false
+      stars: 3
+  tags: ["arcade", "platformer"]
+end game_settings info

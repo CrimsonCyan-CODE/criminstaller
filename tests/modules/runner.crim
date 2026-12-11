@@ -1,0 +1,81 @@
+# runner 1.0 - run other Crim+ files from a Crim+ program
+# Use it with:   use runner
+# Example:       if run_crim with "exercises/one.crim" is 1, then do:
+#                    say "It ran! It printed: ", then crim_output
+#                anything else do:
+#                    say "It stopped with: ", then crim_error
+#                end if
+# Needs a Crim+ that has the "run file" statement. Each file runs in its own copy of Crim+, so it can't change your
+# variables, and a file that never finishes is stopped after a time limit (10 seconds unless you say otherwise).
+# The file has to end in .crim and stay inside your program's folder (the same rule as other files).
+#
+# Run a file. Each of these gives back 1 if it ran with no error, otherwise 0:
+#   run_crim with "one.crim"
+#   run_crim_input with "one.crim" and "Sam"        answers the file's questions (ask). Give a list to answer
+#                                                   several questions, one answer per item.
+#   run_crim_within with "one.crim" and 5            stops it after 5 seconds
+#   run_crim_expect with "one.crim" and "Hello"      1 only if it ran with no error AND printed that same text
+#                                                   (blank space at the very start or end is ignored). To check
+#                                                   several lines, read the expected text from a file into a variable.
+# After any of them, you can look at:
+#   crim_output     what it printed
+#   crim_error      the error message, or "" if there wasn't one
+#   crim_timed_out  1 if it was stopped for taking too long, otherwise 0
+#   crim_exit_code  0 for a normal finish
+# Helper variables and helper instructions inside this module start with rc_ so they won't clash with yours.
+
+set rc_output to ""
+set rc_error to ""
+set rc_timed_out to 0
+set rc_exit_code to 0
+
+instruction to rc_run using path and answers and limit:
+    run file path with input answers within limit seconds into rc_result
+    set rc_output to output of rc_result
+    set rc_error to errors of rc_result
+    set rc_timed_out to timed_out of rc_result
+    set rc_exit_code to exit_code of rc_result
+    give back ok of rc_result
+end instruction
+
+instruction to run_crim using path:
+    give back run rc_run using path and "" and 10
+end instruction
+
+instruction to run_crim_input using path and answers:
+    give back run rc_run using path and answers and 10
+end instruction
+
+instruction to run_crim_within using path and limit:
+    give back run rc_run using path and "" and limit
+end instruction
+
+instruction to run_crim_expect using path and expected:
+    set rc_ran to run rc_run using path and "" and 10
+    if rc_ran is 0, then do:
+        give back 0
+    end if
+    set rc_want to expected, then ""
+    set rc_want to trim of rc_want
+    set rc_got to trim of rc_output
+    if rc_got is rc_want, then do:
+        give back 1
+    end if
+    give back 0
+end instruction
+
+instruction to crim_output:
+    give back rc_output
+end instruction
+
+instruction to crim_error:
+    give back rc_error
+end instruction
+
+instruction to crim_timed_out:
+    give back rc_timed_out
+end instruction
+
+instruction to crim_exit_code:
+    give back rc_exit_code
+end instruction

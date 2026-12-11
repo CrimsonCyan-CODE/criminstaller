@@ -1,0 +1,162 @@
+# Crim+ demo - exercises most of the language
+use display, sound and time
+
+display width is 640
+display height is 360
+display background is "#14101c"
+
+scores is list, details are:
+    items are [10, 20, 30]
+end scores details
+
+title is text, details are:
+    text says "Hello, Crim+!"
+    position is top
+    font is "Sans Serif"
+    size is 40 pixels
+    color is "#ffcc00" | with opacity being 80%
+end title details
+
+clock is text, details are:
+    text is time | with timezone being Eastern | and include: milliseconds
+    position is top right
+    size is 20 pixels
+    color is white
+end clock details
+
+hero is shape, details are:
+    shape is 4 sides
+    width is 40 pixels
+    height is 40 pixels
+    color is blue
+    position is bottom
+end hero details
+
+coin is shape, details are:
+    shape is circle
+    width is 20 pixels
+    height is 20 pixels
+    color is gold
+    position is center
+    when clicked, do:
+        set opacity of that coin to 0
+end coin details
+
+ghost is shape, details are:
+    shape is 3 sides
+    width is 30 pixels
+    height is 30 pixels
+    color is purple
+    position is bottom
+end ghost details
+
+boing is sound, details are:
+    sound is "boing.wav"
+    volume is 50%
+    speed is 1.5
+    pitch is 1
+    played in reverse
+end boing details
+
+set lives to 3
+set name to "friend"
+clear screen
+text color is cyan
+say "Hello, ", then name, then "!"
+text color is default
+say "Careful!" in red
+say "Go!" in "#00cc66"
+say "How old are you?" and wait for input, store input in age
+
+if age is not a number, then do:
+    say "That isn't a number."
+but if age < 13, then do:
+    say "Welcome, young one!"
+anything else do:
+    say "Welcome!"
+end if
+
+repeat 3 times:
+    say "Tick"
+    wait 0.5 seconds
+end repeat
+
+set i to 0
+as long as i < 3, do:
+    change i by 1
+end while
+
+for each n in scores, do:
+    say n
+end for each
+
+instruction to greet:
+    say "Hi!"
+end instruction
+
+run greet
+set roll to random number between 1 and 6
+set root to sqrt 16
+
+open display
+display title
+display clock
+display hero
+display ghost
+make 5 copies of coin
+stalk ghost towards hero with 0.5 delay
+patrol coin from left to right
+
+when right arrow is held, do:
+    move hero right 5 pixels
+end when
+
+when hero touches coin, do:
+    move that coin up 20 pixels
+    change lives by 1
+end when
+
+set tick to 0
+always, do:
+    change tick by 1
+end always
+
+# --- newer features: inputs, text and list tools, files
+instruction to double using n:
+    give back n * 2
+end instruction
+
+say "Doubled: ", then run double using 21
+set words to split "red green blue" by " "
+add "gold" to words
+sort words
+say join words with ", "
+say "Words: ", then length of words
+if name contains "a", then do:
+    say uppercase of name
+end if
+write "Hello, ", then name to file "hello.txt"
+if file "hello.txt" exists, then do:
+    read file "hello.txt" into saved
+    say saved
+end if
+
+# --- and / or, math, positions, timers
+set points to 0
+if points is 0 and name is "friend" or points > 10, then do:
+    say "fresh start"
+end if
+say "10 mod 3 = ", then 10 mod 3
+say "rounded: ", then round 2.6
+say "biggest: ", then largest of 3 and 9 and 4
+set dice to random number between 1 and points + 6
+
+after 5 seconds, do:
+    say "five seconds passed"
+end after
+
+every 1 seconds, do:
+    if x of hero > 600 and x of hero < display width, then do:
+        set x of hero to 0
+    end if
+end every

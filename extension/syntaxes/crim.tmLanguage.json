@@ -1,0 +1,1369 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Crim+",
+  "scopeName": "source.crim",
+  "patterns": [
+    {
+      "match": "^\\s*(slide)\\s+(\\w+)\\s+(to)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "entity.name.type.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "match": "^\\s*(\\w+)\\s+(is)\\s+(text|image|shape|list|grid|character|sound|particles)\\s*(,)\\s*(details are)\\s*(:)?",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "name": "storage.type.crim"
+        },
+        "4": {
+          "name": "punctuation.separator.crim"
+        },
+        "5": {
+          "name": "keyword.control.crim"
+        },
+        "6": {
+          "name": "punctuation.separator.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(end)\\s+(\\w+)\\s+(details|definition)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "entity.name.type.crim"
+        },
+        "3": {
+          "name": "keyword.control.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(end)\\s+(if|repeat|forever|while|always|when|for each|definition|instruction|every|after)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "keyword.control.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(this script uses)\\s*(:)\\s*(\\w+(?:\\s*(?:,\\s*and|,|and)\\s*\\w+)*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "punctuation.separator.crim"
+        },
+        "3": {
+          "patterns": [
+            { "match": "\\band\\b", "name": "keyword.operator.word.crim" },
+            { "match": "\\w+", "name": "support.class.module.crim" },
+            { "match": ",", "name": "punctuation.separator.crim" }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(use)\\s+(\\w+(?:\\s*(?:,\\s*and|,|and)\\s*\\w+)*)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "patterns": [
+            { "match": "\\band\\b", "name": "keyword.operator.word.crim" },
+            { "match": "\\w+", "name": "support.class.module.crim" },
+            { "match": ",", "name": "punctuation.separator.crim" }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(display)\\s+(background)\\s+(is)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "support.type.property-name.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#color-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(display)\\s+(width|height)\\s+(is)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "support.type.property-name.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(open display)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "^\\s*(display)\\s+(\\w+)\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(definition of|instruction to)\\s+(\\w+)(?:\\s+(using)\\s+([\\w ,]+?))?\\s*(is)?\\s*(:)?\\s*(?=#|$)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "entity.name.function.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.parameter.crim"
+        },
+        "5": {
+          "name": "keyword.operator.word.crim"
+        },
+        "6": {
+          "name": "punctuation.separator.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(run|perform)\\s+(\\w+)(?:\\s+(using)\\b)?",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "entity.name.function.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(give back)\\b",
+      "name": "keyword.control.crim"
+    },
+    {
+      "match": "\\b(stop)\\b",
+      "name": "keyword.control.crim"
+    },
+    {
+      "match": "\\b(for each)\\s+(\\w+)\\s+(in)\\s+(\\w+)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(when)\\s+(?=.*\\b(?:pressed|held)\\b)(.+?)\\s*(,)?\\s*(do)?\\s*(:)?\\s*(?=#|$)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "constant.language.key.crim",
+          "patterns": [
+            {
+              "match": "\\b(and|or)\\b",
+              "name": "keyword.operator.word.crim"
+            },
+            {
+              "match": "\\b(is)\\b",
+              "name": "keyword.operator.word.crim"
+            },
+            {
+              "match": "\\b(pressed|held)\\b",
+              "name": "keyword.control.crim"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.crim"
+        },
+        "4": {
+          "name": "keyword.control.crim"
+        },
+        "5": {
+          "name": "punctuation.separator.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(when)\\s+(\\w+)\\s+(touches)\\s+(\\w+)\\s*(,)?\\s*(do)?\\s*(:)?",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.other.crim"
+        },
+        "5": {
+          "name": "punctuation.separator.crim"
+        },
+        "6": {
+          "name": "keyword.control.crim"
+        },
+        "7": {
+          "name": "punctuation.separator.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(when)\\s+(clicked)\\s*(,)?\\s*(do)?\\s*(:)?",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "keyword.control.crim"
+        },
+        "3": {
+          "name": "punctuation.separator.crim"
+        },
+        "4": {
+          "name": "keyword.control.crim"
+        },
+        "5": {
+          "name": "punctuation.separator.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(text color)\\s+(is)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#text-color-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(put)\\s+(.+?)\\s+(into)\\s+(a\\s+group\\s+called)\\s+(\"[^\"]*\"|\\w+)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "\\w+",
+              "name": "variable.other.crim"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.crim"
+            }
+          ]
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "keyword.other.crim"
+        },
+        "5": {
+          "name": "entity.name.type.group.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(add)\\s+(.+?)\\s+(to\\s+group)\\s+(\\w+)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "\\w+",
+              "name": "variable.other.crim"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.crim"
+            }
+          ]
+        },
+        "3": {
+          "name": "keyword.other.crim"
+        },
+        "4": {
+          "name": "entity.name.type.group.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(remove)\\s+(.+?)\\s+(from\\s+group)\\s+(\\w+)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "\\w+",
+              "name": "variable.other.crim"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.crim"
+            }
+          ]
+        },
+        "3": {
+          "name": "keyword.other.crim"
+        },
+        "4": {
+          "name": "entity.name.type.group.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(hide|show)\\s+(all\\s+shapes)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(hide|show)\\s+(\\w+)\\s*(?=#|$)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "entity.name.type.group.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(burst)\\s+(\\w+)\\s+(at)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "entity.name.type.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(stream)\\s+(\\w+)\\s+(from)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "entity.name.type.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(stop)\\s+(\\w+)\\s*(?=#|$)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "entity.name.type.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(fade(?:\\s+out)?|shrink(?:\\s+away)?)\\s*(?=#|$)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(change)\\s+(color)\\s+(of)\\s+(\\w+)\\s+(to)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "support.type.property-name.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "entity.name.type.group.crim"
+        },
+        "5": {
+          "name": "keyword.operator.word.crim"
+        },
+        "6": {
+          "patterns": [
+            {
+              "include": "#color-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(set)\\s+(color)\\s+(of)\\s+((?:that\\s+)?\\w+)\\s+(to)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "support.type.property-name.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.other.crim"
+        },
+        "5": {
+          "name": "keyword.operator.word.crim"
+        },
+        "6": {
+          "patterns": [
+            {
+              "include": "#color-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(set)\\s+(shape)\\s+(of)\\s+((?:that\\s+)?\\w+)\\s+(to)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "support.type.property-name.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.other.crim"
+        },
+        "5": {
+          "name": "keyword.operator.word.crim"
+        },
+        "6": {
+          "patterns": [
+            {
+              "include": "#strings"
+            },
+            {
+              "include": "#shape-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(position)\\s+(from)\\s+(the\\s+)?(left|right|top|bottom)\\s+(is|are)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "constant.language.crim"
+        },
+        "5": {
+          "name": "keyword.operator.word.crim"
+        },
+        "6": {
+          "patterns": [
+            {
+              "include": "#position-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(position)\\s+(is)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#position-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(color)\\s+(is|says)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#color-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(shape)\\s+(is)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#shape-value"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": "^\\s*(text)\\s+(is)\\s+(time)\\b",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "name": "support.constant.time.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(text|font|size|opacity|picture|colors|amount|rate|lifetime|direction|spread|gravity|width|height|rows|columns|gap|volume|speed|pitch|sound|items|hitbox|rotation)\\s+(is|says|are)\\b",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(played)\\s+(?:(in)\\s+)?(reverse)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(\\w+)\\s+(is|says|are)\\b",
+      "captures": {
+        "1": {
+          "name": "variable.other.property.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "include": "#modifiers"
+    },
+    {
+      "match": "\\b(move)\\s+((?:that\\s+)?\\w+)\\s+(left|right|up|down)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        },
+        "3": {
+          "name": "constant.language.direction.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(patrol)\\s+(\\w+)\\s+(from)\\s+(left|right|up|down)\\s+(to)\\s+(left|right|up|down)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "constant.language.direction.crim"
+        },
+        "5": {
+          "name": "keyword.operator.word.crim"
+        },
+        "6": {
+          "name": "constant.language.direction.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(stalk)\\s+(\\w+)\\s+(towards)\\s+(\\w+)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(orbit)\\s+(\\w+)\\s+(around)\\s+(\\w+)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(with)\\s+(\\d+(?:\\.\\d+)?)\\s+(delay)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.word.crim"
+        },
+        "2": {
+          "name": "constant.numeric.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(set)\\s+(opacity|x|y|rotation)\\s+(of)\\s+((?:that\\s+)?\\w+)\\s+(to)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "support.type.property-name.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.other.crim"
+        },
+        "5": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(set)\\s+(\\w+)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(change texture of)\\s+(\\w+)\\s+(from)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(change)\\s+(?:(\\w+)\\s+(of)\\s+)?(\\w+)\\b(?=\\s*(?:\\[[^\\]]*\\])?\\s+by\\b)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "support.type.property-name.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(make)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "\\b(cop(?:y|ies)\\s+of)\\s+(\\w+)",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.word.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(wait)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "\\b(play)\\s+(sound)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(play|loop)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "^\\s*(read)\\s+(?:(lines of)\\s+)?(file)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        },
+        "3": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(create)\\s+(folder)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(run)\\s+(file)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(delete)\\s+(file)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(remove)\\s+(item)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(add|remove|empty|sort|write)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "\\b(to file)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "\\b(file)\\b(?=\\s+.*\\b(?:exists|does not exist)\\b)",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "\\b(say)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "\\b(clear screen)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "\\b(in)\\s+(purple|red|green|blue|yellow|orange|pink|white|black|gray|grey|cyan|magenta|brown|teal|gold|navy|crimson|maroon|darkred|coral|salmon|rose|peach|khaki|beige|sand|chocolate|lime|mint|lightgreen|darkgreen|olive|skyblue|lightblue|darkblue|turquoise|indigo|violet|lavender|plum|silver|lightgray|lightgrey|darkgray|darkgrey)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.word.crim"
+        },
+        "2": {
+          "name": "constant.language.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(in)(?=\\s+\\\")",
+      "name": "keyword.operator.word.crim"
+    },
+    {
+      "match": "\\b(and wait for input)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "\\b(store input in)\\s+(\\w+)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(but if|if)\\b",
+      "name": "keyword.control.crim"
+    },
+    {
+      "match": "\\b(then)\\s+(do)\\b\\s*(:)?",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "keyword.control.crim"
+        },
+        "3": {
+          "name": "punctuation.separator.crim"
+        }
+      }
+    },
+    {
+      "match": "\\bthen\\b",
+      "name": "keyword.operator.word.crim"
+    },
+    {
+      "match": "\\b(anything else)\\b",
+      "name": "keyword.control.crim"
+    },
+    {
+      "match": "\\b(that is)\\s+(?:(a)\\s+)?(number)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "keyword.control.crim"
+        },
+        "3": {
+          "name": "keyword.control.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(do)\\b\\s*(:)?",
+      "captures": {
+        "1": {
+          "name": "keyword.control.crim"
+        },
+        "2": {
+          "name": "punctuation.separator.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(as long as|until|repeat|forever|always|every|after)\\b",
+      "name": "keyword.control.crim"
+    },
+    {
+      "match": "\\b(times)\\b",
+      "name": "keyword.other.unit.crim"
+    },
+    {
+      "match": "\\b(pixels?|px|seconds?|degrees?)\\b",
+      "name": "keyword.other.unit.crim"
+    },
+    {
+      "match": "\\b(random number between)\\s+(-?\\d+)\\s+(and)\\s+(-?\\d+)\\b",
+      "captures": {
+        "1": {
+          "name": "support.function.crim"
+        },
+        "2": {
+          "name": "constant.numeric.crim"
+        },
+        "3": {
+          "name": "keyword.operator.word.crim"
+        },
+        "4": {
+          "name": "constant.numeric.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(random number between)\\b",
+      "name": "support.function.crim"
+    },
+    {
+      "match": "\\b(length|uppercase|lowercase|trim|sum|average|smallest|largest)\\s+(of)\\b",
+      "captures": {
+        "1": {
+          "name": "support.function.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(x|y|width|height|left|top|right|bottom|opacity)\\s+(of)\\s+(\\w+)",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.crim"
+        },
+        "2": {
+          "name": "keyword.operator.word.crim"
+        },
+        "3": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(display)\\s+(width|height)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "support.type.property-name.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(abs|round|floor|ceil)\\b(?=\\s*\\(|\\s+[\\w\\-])",
+      "name": "support.function.crim"
+    },
+    {
+      "match": "\\b(random item from)\\b",
+      "name": "support.function.crim"
+    },
+    {
+      "match": "\\b(split|join)\\b(?=\\s+\\S)",
+      "name": "support.function.crim"
+    },
+    {
+      "match": "\\b(that)\\s+(\\w+)\\b",
+      "captures": {
+        "1": {
+          "name": "variable.language.crim"
+        },
+        "2": {
+          "name": "variable.other.crim"
+        }
+      }
+    },
+    {
+      "match": "\\b(sqrt|3rt|sin|cos|tan)\\b",
+      "name": "support.function.crim"
+    },
+    {
+      "match": "\\b(is not touching|is touching|is not a number|is a number|is not a color|is a color|is not|is|contains letters|does not contain|does not exist|starts with|ends with|contains|exists|touches)\\b",
+      "name": "keyword.operator.word.crim"
+    },
+    {
+      "match": "\\b(and|or|not|mod|of|to|from|by|with|into|using|towards|around|delay|between)\\b",
+      "name": "keyword.operator.word.crim"
+    },
+    {
+      "match": "<\\s*or\\s*=|>\\s*or\\s*=|<=|>=|!=|<|>|=",
+      "name": "keyword.operator.comparison.crim"
+    },
+    {
+      "match": "[-+*/^%]",
+      "name": "keyword.operator.arithmetic.crim"
+    },
+    {
+      "match": "\\b\\d+(?:\\.\\d+)?%?",
+      "name": "constant.numeric.crim"
+    },
+    {
+      "match": "[\\[\\]()]",
+      "name": "punctuation.bracket.crim"
+    },
+    {
+      "match": "[,:]",
+      "name": "punctuation.separator.crim"
+    },
+    {
+      "match": "^\\s*(read)\\s+(level)\\s+(?:(file)\\b)?",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        },
+        "3": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(build)\\s+(level)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        }
+      }
+    },
+    {
+      "match": "(?<=,\\s)(tile size|ground|start)\\b",
+      "name": "keyword.other.crim"
+    },
+    {
+      "match": "^\\s*(move)\\s+(level)\\s+(\\w+)\\s+(left|right|up|down)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.crim"
+        },
+        "2": {
+          "name": "keyword.other.crim"
+        },
+        "3": {
+          "name": "variable.other.crim"
+        },
+        "4": {
+          "name": "keyword.other.crim"
+        }
+      }
+    }
+  ],
+  "repository": {
+    "comments": {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.crim"
+    },
+    "strings": {
+      "begin": "\"",
+      "end": "(\")|$",
+      "name": "string.quoted.double.crim",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.crim"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.crim"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\\\n",
+          "name": "constant.character.escape.crim"
+        }
+      ]
+    },
+    "color-names": {
+      "match": "\\b(purple|red|green|blue|yellow|orange|pink|white|black|gray|grey|cyan|magenta|brown|teal|gold|navy|crimson|maroon|darkred|coral|salmon|rose|peach|khaki|beige|sand|chocolate|lime|mint|lightgreen|darkgreen|olive|skyblue|lightblue|darkblue|turquoise|indigo|violet|lavender|plum|silver|lightgray|lightgrey|darkgray|darkgrey)\\b",
+      "name": "constant.language.crim"
+    },
+    "position-words": {
+      "patterns": [
+        {
+          "match": "\\bat\\b",
+          "name": "keyword.operator.word.crim"
+        },
+        {
+          "match": "\\b(top left|top right|bottom left|bottom right|top-left|top-right|bottom-left|bottom-right|upper|lower|top|bottom|center|middle|left|right|corner)\\b",
+          "name": "constant.language.crim"
+        }
+      ]
+    },
+    "modifiers": {
+      "patterns": [
+        {
+          "match": "\\|",
+          "name": "punctuation.separator.crim"
+        },
+        {
+          "match": "\\b(?:(with)\\s+)?(opacity being)\\s+(\\d+(?:\\.\\d+)?\\s*%)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.word.crim"
+            },
+            "2": {
+              "name": "keyword.other.crim"
+            },
+            "3": {
+              "name": "constant.numeric.crim"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:(with)\\s+)?(timezone being)\\s+([A-Za-z_ ]+?)(?=\\s*(?:\\||#|$))",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.word.crim"
+            },
+            "2": {
+              "name": "keyword.other.crim"
+            },
+            "3": {
+              "name": "constant.language.timezone.crim"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:(and)\\s+)?(include)\\s*(:)\\s*(\\w+)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.word.crim"
+            },
+            "2": {
+              "name": "keyword.other.crim"
+            },
+            "3": {
+              "name": "punctuation.separator.crim"
+            },
+            "4": {
+              "name": "constant.language.crim"
+            }
+          }
+        }
+      ]
+    },
+    "color-value": {
+      "patterns": [
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#color-names"
+        },
+        {
+          "include": "#modifiers"
+        }
+      ]
+    },
+    "position-value": {
+      "patterns": [
+        {
+          "include": "#position-words"
+        },
+        {
+          "match": "\\b\\d+(?:\\.\\d+)?\\b",
+          "name": "constant.numeric.crim"
+        },
+        {
+          "match": "\\b(pixels?|px)\\b",
+          "name": "keyword.other.unit.crim"
+        },
+        {
+          "match": "\\b(from|and)\\b",
+          "name": "keyword.operator.word.crim"
+        },
+        {
+          "include": "#comments"
+        }
+      ]
+    },
+    "text-color-value": {
+      "patterns": [
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#color-names"
+        },
+        {
+          "match": "\\b(default|normal|reset|none)\\b",
+          "name": "constant.language.crim"
+        }
+      ]
+    },
+    "shape-value": {
+      "patterns": [
+        {
+          "match": "\\b(\\d+)\\s+(sides?)\\b",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.crim"
+            },
+            "2": {
+              "name": "keyword.other.unit.crim"
+            }
+          }
+        },
+        {
+          "match": "\\b(circle|oval|ellipse)\\b",
+          "name": "constant.language.crim"
+        },
+        {
+          "include": "#comments"
+        }
+      ]
+    }
+  }
+}

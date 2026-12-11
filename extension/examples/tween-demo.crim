@@ -1,0 +1,37 @@
+# Crim+ tween demo
+# 1 = slide with bounce   2 = slide with exponential   3 = fade out and back
+# 4 = spin   5 = move (relative)   R = back to the start
+use display
+
+display width is 640
+display height is 360
+display background is "#14101c"
+
+hero is shape, details are:
+    shape is 4 sides
+    width is 50
+    height is 50
+    color is red
+    position is left
+end hero details
+
+display hero
+
+when 1 is pressed, do:
+    slide hero to x 560 over 2 seconds with bounce
+end when
+when 2 is pressed, do:
+    slide hero to x 560 and y 40 over 2 seconds with exponential in out
+end when
+when 3 is pressed, do:
+    slide hero to opacity 0 over 1 second with smooth
+end when
+when 4 is pressed, do:
+    slide hero to rotation 360 over 1 second with back
+end when
+when 5 is pressed, do:
+    move hero right 200 pixels and down 100 pixels in 2 seconds, elastic out
+end when
+when r is pressed, do:
+    slide hero to x 20 and y 155 and opacity 100 and rotation 0 over 1 second with quad out
+end when

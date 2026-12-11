@@ -1,0 +1,64 @@
+# Crim+ groups demo: space hides the enemies, enter shows and recolors them
+use display
+
+display width is 640
+display height is 360
+display background is "#14101c"
+
+hero is shape, details are:
+    shape is 4 sides
+    width is 40
+    height is 40
+    color is blue
+    position from the left is 80 pixels
+    position from the top is 160 pixels
+    hitbox is 30 by 30 pixels
+    rotation is 45 degrees
+end hero details
+
+enemy1 is shape, details are:
+    shape is 3 sides
+    width is 40
+    height is 40
+    color is green
+    position from the right is 120 pixels
+    position from the top is 80 pixels
+end enemy1 details
+
+enemy2 is shape, details are:
+    shape is circle
+    width is 40
+    height is 40
+    color is green
+    position from the right is 120 pixels
+    position from the bottom is 80 pixels
+end enemy2 details
+
+put enemy1 into a group called "enemies"
+add enemy2 to group enemies
+
+open display
+display hero
+display enemies
+
+when space is pressed, do:
+    hide enemies
+end when
+
+when enter is pressed, do:
+    show enemies
+    change color of enemies to red
+end when
+
+when left arrow is held or a is held, do:
+    move hero left 4 pixels
+end when
+
+when right arrow is held or d is held, do:
+    move hero right 4 pixels
+end when
+
+when r is pressed, do:
+    set rotation of hero to 90 degrees
+    set color of hero to orange
+end when

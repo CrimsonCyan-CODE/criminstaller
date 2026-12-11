@@ -1,0 +1,9 @@
+# Reads examples/game-settings.cdsl (needs interpreter v0.25+)
+# The variable is named game_settings, after the file's "info of game_settings:" line
+read file "game-settings.cdsl"
+say "Welcome to ", then title of game of game_settings, then ", ", then name of player of game_settings, then "!"
+say "Lives: ", then starting_lives of game of game_settings
+for each level in levels of game_settings, do:
+    say name of level, then " - stars: ", then stars of level
+end for each
+say "First tag: ", then item 0 of tags of game_settings

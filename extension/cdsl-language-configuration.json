@@ -1,0 +1,27 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    [
+      "(",
+      ")"
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "(",
+      "close": ")"
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "(",
+      ")"
+    ]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*info\\s+of\\s+\\w+\\s*:\\s*$",
+    "decreaseIndentPattern": "^\\s*end\\s+\\w+\\s+info\\s*$"
+  }
+}

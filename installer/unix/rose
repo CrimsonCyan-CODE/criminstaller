@@ -1,0 +1,10 @@
+#!/bin/sh
+# rose = crim rose  (the Mac/Linux twin of rose.cmd). Follows symlinks so it works from ~/.local/bin.
+src="$0"
+while [ -h "$src" ]; do
+  dir=$(cd -P "$(dirname "$src")" && pwd)
+  src=$(readlink "$src")
+  case "$src" in /*) ;; *) src="$dir/$src" ;; esac
+done
+here=$(cd -P "$(dirname "$src")" && pwd)
+exec "$here/crim" rose "$@"

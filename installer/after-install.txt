@@ -1,0 +1,10 @@
+Crim+ is installed.
+
+Open a NEW terminal (and restart VS Code if it was open) so the new commands are picked up. Then try:
+
+    crim --version
+    rose list
+    crim "C:\path\to\program.crim"
+
+Examples are in the "examples" folder inside the install folder.
+To use a module: install it with   rose download <name>   and add   use <name>   to your program (several at once: use ui, colors and mathtools).

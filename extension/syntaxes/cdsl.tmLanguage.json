@@ -1,0 +1,127 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "CDSL",
+  "scopeName": "source.cdsl",
+  "patterns": [
+    {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.cdsl"
+    },
+    {
+      "match": "^\\s*(info)\\s+(of)\\s+(\\w+)\\s*(:)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.cdsl"
+        },
+        "2": {
+          "name": "keyword.control.cdsl"
+        },
+        "3": {
+          "name": "entity.name.section.cdsl"
+        },
+        "4": {
+          "name": "punctuation.separator.cdsl"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(end)\\s+(\\w+)\\s+(info)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.cdsl"
+        },
+        "2": {
+          "name": "entity.name.section.cdsl"
+        },
+        "3": {
+          "name": "keyword.control.cdsl"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(multiple)\\s+(\\w+)\\s+(from)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.cdsl"
+        },
+        "2": {
+          "name": "entity.name.type.cdsl"
+        },
+        "3": {
+          "name": "keyword.operator.word.cdsl"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(\\w+)\\s+(at)\\b",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.cdsl"
+        },
+        "2": {
+          "name": "keyword.operator.word.cdsl"
+        }
+      }
+    },
+    {
+      "match": "\"[^\"\\n]*\"?",
+      "name": "string.quoted.double.cdsl"
+    },
+    {
+      "match": "^\\s*(?:(-)\\s+)?([A-Za-z_][\\w ]*?)\\s*(:)(?=\\s|$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.list.cdsl"
+        },
+        "2": {
+          "name": "variable.other.property.cdsl"
+        },
+        "3": {
+          "name": "punctuation.separator.cdsl"
+        }
+      }
+    },
+    {
+      "match": "^\\s*(-)(?=\\s)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.list.cdsl"
+        }
+      }
+    },
+    {
+      "match": "\\b(true|false)\\b",
+      "name": "constant.language.boolean.cdsl"
+    },
+    {
+      "match": "[\\[\\]]",
+      "name": "punctuation.bracket.cdsl"
+    },
+    {
+      "match": "\\b(rotated)\\s+(-?\\d+(?:\\.\\d+)?)\\s+(degrees?)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.word.cdsl"
+        },
+        "2": {
+          "name": "constant.numeric.cdsl"
+        },
+        "3": {
+          "name": "keyword.other.unit.cdsl"
+        }
+      }
+    },
+    {
+      "match": "\\b(to)\\b",
+      "name": "keyword.operator.word.cdsl"
+    },
+    {
+      "match": "-?\\b\\d+(?:\\.\\d+)?\\b",
+      "name": "constant.numeric.cdsl"
+    },
+    {
+      "match": "[(),]",
+      "name": "punctuation.separator.cdsl"
+    }
+  ]
+}

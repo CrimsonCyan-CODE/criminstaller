@@ -1,0 +1,14 @@
+{
+  "comments": { "lineComment": "#" },
+  "brackets": [["(", ")"], ["[", "]"]],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [["(", ")"], ["[", "]"], ["\"", "\""]],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:(?:but )?if\\b.*\\bthen do:?|anything else\\b.*\\bdo:?|as long as\\b.*\\bdo:?|until\\b.*\\bdo:?|for each\\b.*\\bdo:?|when\\b.*\\bdo:?|always\\s*,?\\s*do:?|forever\\s*:?|repeat\\b.*|(?:definition of|instruction to)\\b.*|\\w+\\s+is\\s+\\w+\\s*,\\s*details are:?)\\s*$",
+    "decreaseIndentPattern": "^\\s*(?:end\\b.*|but if\\b.*|anything else\\b.*)$"
+  }
+}

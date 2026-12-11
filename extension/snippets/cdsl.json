@@ -1,0 +1,69 @@
+{
+  "Level block": {
+    "prefix": "level",
+    "body": [
+      "info of ${1:level}:",
+      "\\t${2:spike} at (${3:2}, ${4:0})",
+      "\\t$0",
+      "end ${1:level} info"
+    ],
+    "description": "A CDSL level"
+  },
+  "One object": {
+    "prefix": "at",
+    "body": [
+      "${1:spike} at (${2:0}, ${3:0})"
+    ],
+    "description": "One object in a cell"
+  },
+  "Rectangle of objects": {
+    "prefix": "multiple",
+    "body": [
+      "multiple ${1:spikes} from (${2:0}, ${3:0}) to (${4:5}, ${5:0})"
+    ],
+    "description": "Fill a rectangle of cells"
+  },
+  "Rotated object": {
+    "prefix": "rotated",
+    "body": [
+      "${1:spike} at (${2:0}, ${3:0}) rotated ${4:90} degrees"
+    ],
+    "description": "One object, turned"
+  },
+  "Rotated rectangle of objects": {
+    "prefix": "multiplerotated",
+    "body": [
+      "multiple ${1:spikes} from (${2:0}, ${3:0}) to (${4:5}, ${5:0}) rotated ${6:90} degrees"
+    ],
+    "description": "A rectangle of turned objects"
+  },
+  "Data block": {
+    "prefix": "data",
+    "body": [
+      "info of ${1:settings}:",
+      "\t${2:title}: \"${3:My Game}\"",
+      "\t${4:section}:",
+      "\t\t${5:key}: ${6:value}",
+      "\t${7:items}:",
+      "\t\t- ${8:one}",
+      "\t\t- ${9:two}",
+      "\t${10:tags}: [\"${11:a}\", \"${12:b}\"]",
+      "end ${1:settings} info"
+    ],
+    "description": "A CDSL data block with keys, nesting and lists"
+  },
+  "Key": {
+    "prefix": "key",
+    "body": [
+      "${1:name}: ${2:value}"
+    ],
+    "description": "A key and its value"
+  },
+  "List item": {
+    "prefix": "item",
+    "body": [
+      "- ${1:value}"
+    ],
+    "description": "A list item"
+  }
+}

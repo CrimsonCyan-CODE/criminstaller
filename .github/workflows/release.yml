@@ -1,0 +1,61 @@
+# Builds Crim+ for Windows, Linux and macOS and attaches everything to a GitHub Release.
+# Run it by pushing a tag like v1.6.0, or by hand from the Actions tab.
+name: build-installers
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # Inno Setup is preinstalled on GitHub's Windows runners; this makes sure it's there.
+      - run: choco install innosetup -y --no-progress
+      - run: ./build_installer.bat
+        shell: cmd
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: dist/*.exe }
+
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Build Linux on an OLDER Ubuntu so the binary runs on more distros (glibc is forwards-compatible only).
+          - { os: ubuntu-22.04,     name: linux-x86_64 }
+          - { os: ubuntu-22.04-arm, name: linux-arm64 }
+          - { os: macos-14,         name: macos-arm64 }       # Apple Silicon
+          - { os: macos-15-intel,   name: macos-x86_64 }      # Intel Macs
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk
+      - run: ./build_installer.sh
+      # Prove the tarball installs and runs from a clean HOME.
+      - name: Smoke-test the install
+        run: |
+          export HOME="$(mktemp -d)"
+          tar xzf dist/crimplus-*.tar.gz -C "$HOME"
+          "$HOME"/crimplus-*/install.sh --no-path --no-vscode
+          "$HOME/.local/bin/crim" --version
+          "$HOME/.local/bin/rose" list
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.name }}", path: "dist/*" }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, unix]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with: { files: out/* }

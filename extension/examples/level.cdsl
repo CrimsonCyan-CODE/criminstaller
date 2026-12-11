@@ -1,0 +1,8 @@
+info of level:
+spike at (2, 0)
+block at (3, 0)
+multiple spikes from (4, 0) to (9, 0)
+multiple blocks from (10, 0) to (15, 1)
+spike at (16, 0) rotated 180 degrees
+multiple blocks from (18, 0) to (20, 0) rotated 90 degrees
+end level info

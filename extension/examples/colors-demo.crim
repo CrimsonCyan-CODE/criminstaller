@@ -1,0 +1,40 @@
+# Press space to change the color of the box. A color can come from a variable,
+# a list, or an instruction - not only a color typed out.
+use display
+
+display width is 480
+display height is 300
+display background is "#14101c"
+
+palette is list, details are:
+    items are ["red", "orange", "gold", "green", "skyblue", "purple"]
+end palette details
+
+box is shape, details are:
+    shape is 4 sides
+    width is 120
+    height is 120
+    position is center
+    color is red
+end box details
+
+hint is text, details are:
+    text says "Press space"
+    position from the bottom is 20
+    position from the left is 20
+    color is white
+end hint details
+
+set pick to 0
+
+open display
+display box
+display hint
+
+when space is pressed, do:
+    change pick by 1
+    if pick >= 6, then do:
+        set pick to 0
+    end if
+    set color of box to item pick of palette
+end when

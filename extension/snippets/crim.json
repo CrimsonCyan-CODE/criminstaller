@@ -1,0 +1,272 @@
+{
+  "Ask for input": {
+    "prefix": "ask",
+    "body": [
+      "say \"${1:What is your name?}\" and wait for input, store input in ${2:name}"
+    ],
+    "description": "Ask a question and store the answer"
+  },
+  "If / else": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:x} is ${2:5}, then do:",
+      "\t$3",
+      "anything else do:",
+      "\t$0",
+      "end if"
+    ],
+    "description": "If with an else"
+  },
+  "If / but if / else": {
+    "prefix": "ifchain",
+    "body": [
+      "if ${1:x} < ${2:10}, then do:",
+      "\t$3",
+      "but if ${1:x} < ${4:20}, then do:",
+      "\t$5",
+      "anything else do:",
+      "\t$0",
+      "end if"
+    ],
+    "description": "If / but if / anything else"
+  },
+  "Use modules": {
+    "prefix": "use",
+    "body": [
+      "use ${1|display,sound,time,random|}"
+    ],
+    "description": "Turn on a module. Several at once: use display, sound and time"
+  },
+  "Display setup": {
+    "prefix": "displaysetup",
+    "body": [
+      "use display",
+      "",
+      "display width is ${1:640}",
+      "display height is ${2:360}",
+      "display background is ${3:\"#14101c\"}",
+      "",
+      "$0",
+      "",
+      "open display"
+    ],
+    "description": "Window boilerplate"
+  },
+  "Text element": {
+    "prefix": "textel",
+    "body": [
+      "${1:title} is text, details are:",
+      "\ttext says \"${2:Hello!}\"",
+      "\tposition is ${3|center,top,bottom,left,right,top left,top right,bottom left,bottom right|}",
+      "\tfont is \"Sans Serif\"",
+      "\tsize is ${4:40} pixels",
+      "\tcolor is ${5:white}",
+      "end ${1:title} details"
+    ],
+    "description": "Text element"
+  },
+  "Shape element": {
+    "prefix": "shapeel",
+    "body": [
+      "${1:hero} is shape, details are:",
+      "\tshape is ${2|4 sides,3 sides,5 sides,6 sides,circle|}",
+      "\twidth is ${3:40} pixels",
+      "\theight is ${4:40} pixels",
+      "\tcolor is ${5:blue}",
+      "\tposition is ${6:center}",
+      "end ${1:hero} details"
+    ],
+    "description": "Shape element"
+  },
+  "Image element": {
+    "prefix": "imageel",
+    "body": [
+      "${1:pic} is image, details are:",
+      "\tpicture is \"${2:file.png}\"",
+      "\twidth is ${3:64} pixels",
+      "\tposition is ${4:center}",
+      "end ${1:pic} details"
+    ],
+    "description": "Image element"
+  },
+  "Clickable element": {
+    "prefix": "clickable",
+    "body": [
+      "${1:button} is shape, details are:",
+      "\tshape is 4 sides",
+      "\twidth is ${2:120} pixels",
+      "\theight is ${3:50} pixels",
+      "\tcolor is ${4:green}",
+      "\twhen clicked, do:",
+      "\t\t$0",
+      "end ${1:button} details"
+    ],
+    "description": "Element with a 'when clicked' handler"
+  },
+  "List": {
+    "prefix": "list",
+    "body": [
+      "${1:items} is list, details are:",
+      "\titems are [${2:1, 2, 3}]",
+      "end ${1:items} details"
+    ],
+    "description": "List"
+  },
+  "Character": {
+    "prefix": "character",
+    "body": [
+      "${1:hero} is character, details are:",
+      "\thealth is ${2:100}",
+      "\tname is \"${3:Crimson}\"",
+      "end ${1:hero} details"
+    ],
+    "description": "Character with properties"
+  },
+  "Grid": {
+    "prefix": "grid",
+    "body": [
+      "${1:board} is grid, details are:",
+      "\trows is ${2:3}",
+      "\tcolumns is ${3:3}",
+      "\tgap is ${4:10} pixels",
+      "\tshape is 4 sides",
+      "\twidth is ${5:50} pixels",
+      "\theight is ${5:50} pixels",
+      "\tcolor is ${6:white}",
+      "end ${1:board} details"
+    ],
+    "description": "Grid of shapes"
+  },
+  "Sound": {
+    "prefix": "soundel",
+    "body": [
+      "${1:boing} is sound, details are:",
+      "\tsound is \"${2:boing.wav}\"",
+      "\tvolume is ${3:100}%",
+      "\tspeed is ${4:1}",
+      "\tpitch is ${5:1}",
+      "end ${1:boing} details"
+    ],
+    "description": "Sound element"
+  },
+  "Group": {
+    "prefix": "group",
+    "body": [
+      "put ${1:enemy1, enemy2} into a group called \"${2:enemies}\""
+    ],
+    "description": "Put elements into a group"
+  },
+  "Group: hide and show": {
+    "prefix": "hidegroup",
+    "body": [
+      "hide ${1:enemies}",
+      "show ${1:enemies}"
+    ],
+    "description": "Hide / show a group"
+  },
+  "Group: change color": {
+    "prefix": "groupcolor",
+    "body": [
+      "change color of ${1:enemies} to ${2:red}"
+    ],
+    "description": "Recolor a group"
+  },
+  "Shape with rotation and hitbox": {
+    "prefix": "shaperot",
+    "body": [
+      "${1:hero} is shape, details are:",
+      "\tshape is ${2|4 sides,3 sides,5 sides,6 sides,circle|}",
+      "\twidth is ${3:40} pixels",
+      "\theight is ${4:40} pixels",
+      "\tcolor is ${5:blue}",
+      "\tposition from the left is ${6:100} pixels",
+      "\tposition from the top is ${7:100} pixels",
+      "\thitbox is ${8:30} by ${9:30} pixels",
+      "\trotation is ${10:0} degrees",
+      "end ${1:hero} details"
+    ],
+    "description": "Shape with one-direction positions, a hitbox and rotation"
+  },
+  "Two keys": {
+    "prefix": "whenkeys",
+    "body": [
+      "when ${1:left arrow} is held ${2|or,and|} ${3:a} is held, do:",
+      "\t$0",
+      "end when"
+    ],
+    "description": "Key combination handler"
+  },
+  "Set rotation": {
+    "prefix": "setrotation",
+    "body": [
+      "set rotation of ${1:hero} to ${2:90} degrees"
+    ],
+    "description": "Rotate a shape"
+  },
+  "Set color": {
+    "prefix": "setcolor",
+    "body": [
+      "set color of ${1:hero} to ${2:red}"
+    ],
+    "description": "Change an element's color"
+  },
+  "Read CDSL file": {
+    "prefix": "readcdsl",
+    "body": [
+      "read file \"${1:settings.cdsl}\" into ${2:settings}"
+    ],
+    "description": "Load a CDSL data or level file"
+  },
+  "Particles": {
+    "prefix": "particles",
+    "body": [
+      "${1:sparks} is particles, details are:",
+      "\tcolors are ${2:orange}, ${3:gold}",
+      "\tsize is ${4:3} to ${5:6} pixels",
+      "\tamount is ${6:30}",
+      "\tspeed is ${7:80} to ${8:200}",
+      "\tlifetime is ${9:0.5} to ${10:1} seconds",
+      "\tdirection is ${11|up,down,left,right|}",
+      "\tspread is ${12:360} degrees",
+      "\tgravity is ${13:200}",
+      "\tfade out",
+      "end ${1:sparks} details"
+    ],
+    "description": "Particles: little dots you can burst or stream."
+  },
+  "Particle burst": {
+    "prefix": "burst",
+    "body": [
+      "burst ${1:sparks} at ${2:hero}"
+    ],
+    "description": "Fire off a set of particles once."
+  },
+  "Particle stream": {
+    "prefix": "stream",
+    "body": [
+      "stream ${1:fire} from ${2:hero}"
+    ],
+    "description": "Keep making particles (follows the thing it is from). End with: stop NAME"
+  },
+  "Stop particle stream": {
+    "prefix": "stopstream",
+    "body": [
+      "stop ${1:fire}"
+    ],
+    "description": "Stop a particle stream."
+  },
+  "Tween move": {
+    "prefix": "movein",
+    "body": [
+      "move ${1:hero} right ${2:200} pixels and up ${3:100} pixels in ${4:2} seconds, ${5:exponential out}"
+    ],
+    "description": "Move smoothly over time."
+  },
+  "Tween slide": {
+    "prefix": "slide",
+    "body": [
+      "slide ${1:hero} to x ${2:600} and y ${3:200} over ${4:2} seconds with ${5:bounce}"
+    ],
+    "description": "Slide to a spot (or opacity / rotation) over time."
+  }
+}
